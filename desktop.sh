@@ -116,7 +116,7 @@ apply_xfce_settings() {
             # Modifies the xfce terminal configuration to use tmux
             sed -i \
                 -e 's|<property name="run-custom-command" type="bool" value="true"/>|<property name="run-custom-command" type="bool" value="false"/>|g' \
-                -e 's|<property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_NONE"/>|<property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_RIGHT"/>|g'p \
+                -e 's|<property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_NONE"/>|<property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_RIGHT"/>|g' \
                 "$CONF_DIR/xfce4-terminal.xml"
         fi
     fi
@@ -125,7 +125,7 @@ apply_xfce_settings() {
 apply_tmux_settings() {
     local HOME_DIR=$1
 
-    if command_exists "sway"
+    if command_exists "tmux"
     then
         rm -f "$HOME_DIR/.tmux.conf"
         curl -Lqs $GITHUB_PROJECT_BASE_URL/tmux.conf -o "$HOME_DIR/.tmux.conf"

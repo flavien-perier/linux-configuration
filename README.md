@@ -62,7 +62,7 @@ This script downloads and applies a full customization for an XFCE environment, 
     - Icons: [Sweet-Rainbow](https://github.com/EliverLara/Sweet-folders) and [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme).
     - Cursor: [Breeze cursors](https://github.com/KDE/breeze).
     - Theme: [Sweet-Dark](https://github.com/EliverLara/Sweet).
-    - XFCE: applies configuration files from this repo (`xfce/xconf/*.xml`).
+    - XFCE: applies configuration files from this repo (`desktop/xfce/*.xml`).
     - tmux: installs `~/.tmux.conf` if `tmux` is available.
     - Sway: installs `~/.config/sway/config` and `config.d/{keyboard,theme}` if `sway` is available.
 
@@ -89,18 +89,18 @@ Automated installation script for Arch Linux or Manjaro Linux following the "Arc
 - What the script does
     - **Distribution detection**: Automatically detects Arch or Manjaro live environment and adapts the installation process accordingly.
     - **GPT partitioning** of the target disk with `parted`:
-        - `p1`: EFI partition (FAT32, 500 MiB)
-        - `p2`: Boot partition (ext4, 500 MiB, unencrypted)
+        - `p1`: EFI partition (FAT32, 1 GiB, `esp` flag)
+        - `p2`: Boot partition (ext4, 1 GiB, unencrypted)
         - `p3`: Swap partition (~8 GiB)
         - `p4`: LUKS2-encrypted system (Btrfs, rest of the disk)
     - **LUKS2 encryption** with PBKDF2 + SHA256 on the main partition.
     - **Btrfs subvolumes**: `@` (root), `@home`, `@log`, `@cache` for better snapshots and management.
     - **Base system installation**:
-        - Arch: via `pacstrap` with `linux`, `linux-firmware`, `pulseaudio`
+        - Arch: via `pacstrap` with `linux`, `linux-firmware`, `pipewire`
         - Manjaro: via `basestrap` with `linux618`, extensive firmware packages, `manjaro-system`, themes, and `manjaro-pipewire`
     - **Desktop environment**: XFCE with LightDM, Sway support, Rio terminal, complete XFCE plugins suite.
     - **Plymouth**: Graphical boot splash screen with encrypted disk password prompt.
-    - **Network configuration**: NetworkManager + systemd-resolved with custom DNS (OpenDNS, Cloudflare, FDN).
+    - **Network configuration**: NetworkManager + systemd-resolved with custom DNS (Cloudflare, Mullvad, OpenNIC).
     - **tmpfs on /tmp**: Temporary files stored in RAM for better performance.
     - **French locale by default**: `fr_FR.UTF-8`, keyboard layout `fr`, timezone `Europe/Paris`.
     - **User creation**: Adds user to the `sudo` group with configured password.
@@ -110,7 +110,7 @@ Automated installation script for Arch Linux or Manjaro Linux following the "Arc
     - **GRUB bootloader**: Configured with LUKS support, optimal mkinitcpio hooks, and instant boot (timeout=0).
 
 - Architecture features
-    - **Modular design**: Script organized in 13 specialized functions for maintainability.
+    - **Modular design**: Script organized in specialized functions for maintainability.
     - **NVMe support**: Automatically detects NVMe drives and adjusts partition naming (p1-p4 vs 1-4).
     - **Error handling**: Uses `set -e` and validates root privileges at startup.
     - **Distribution-specific logic**: Adapts commands (pacstrap/basestrap, genfstab/fstabgen) and packages based on detected distribution.

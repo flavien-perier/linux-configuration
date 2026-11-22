@@ -87,6 +87,7 @@ create_partitions() {
         parted --script "$DISK" mkpart primary 1GiB 2GiB
         parted --script "$DISK" mkpart primary 2GiB 10Gib
         parted --script "$DISK" mkpart primary 10Gib 100%
+        parted --script "$DISK" set 1 esp on
 
         mkfs.fat -F32 "$DISK1"
         mkfs.ext4 "$DISK2"
@@ -111,6 +112,8 @@ create_partitions() {
         mkswap "$DISK3"
 
         echo -n "$LUKS_PASSWORD" | cryptsetup luksOpen --key-file=- "$DISK4" system
+
+        swapon "$DISK3"
 
         mount /dev/mapper/system "$INSTALL_DIR"
         btrfs subvolume delete -R "$INSTALL_DIR/@"
