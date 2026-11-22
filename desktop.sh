@@ -7,7 +7,7 @@ set -e
 JET_BRAINS_MONO_NERD_VERSION="3.4.0"
 SWEET_DARK_VERSION="6.0"
 
-GITHUB_PROJECT_BASE_URL="https://raw.githubusercontent.com/flavien-perier/linux-configuration/master/desktop"
+GITHUB_PROJECT_BASE_URL="${DESKTOP_FILES_URL:-https://raw.githubusercontent.com/flavien-perier/linux-configuration/master/desktop}"
 
 ICONS="flavien arch debian fedora manjaro redhat ubuntu"
 

@@ -5,6 +5,7 @@
 set -e
 
 SCRIPT_TITLE="Arch configuration"
+BASE_URL="${BASE_URL:-https://sh.flavien.io}"
 
 print_error() {
     local ERROR_MESSAGE="$1"
@@ -323,7 +324,6 @@ install_de() {
         xfdesktop \
         sway \
         xfwm4 \
-        xfwm4-themes \
         mugshot \
         libnma \
         network-manager-applet
@@ -331,7 +331,7 @@ install_de() {
     $CHROOT systemctl enable lightdm
     $CHROOT systemctl enable seatd
 
-    $CHROOT bash <(curl -Lqs https://sh.flavien.io/desktop.sh) /etc/skel
+    $CHROOT env DESKTOP_FILES_URL="$DESKTOP_FILES_URL" bash <(curl -Lqs "$BASE_URL/desktop.sh") /etc/skel
     sed -i 's|value="flavien"|value="arch"|g' "$INSTALL_DIR/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
 }
 
@@ -340,7 +340,7 @@ create_user() {
     $CHROOT usermod -a -G sudo "$USERNAME"
     echo "$USERNAME:$PASSWORD" | $CHROOT chpasswd
 
-    curl -Lqs https://sh.flavien.io/shell.sh | $CHROOT bash -
+    curl -Lqs "$BASE_URL/shell.sh" | $CHROOT bash -
 }
 
 configure_local() {

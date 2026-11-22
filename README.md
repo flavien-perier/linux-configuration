@@ -138,3 +138,18 @@ Automated installation script for Arch Linux or Manjaro Linux following the "Arc
       sudo ./arch.sh /dev/sda 1 my-host alice "MyStrongPassword" "MyLuksPassword"
       ```
 
+## 4) Tests
+
+`tests/qemu/run.sh` tests `arch.sh` end to end in a UEFI QEMU virtual machine, shown in a window for a visual check. The local repository is served over HTTP, so local changes of `arch.sh`, `shell.sh` and `desktop.sh` are tested before being pushed.
+
+- Steps:
+    1. Downloads the latest Arch Linux ISO when it is missing or outdated (cached in `~/.cache/linux-configuration-tests`) and checks its SHA256.
+    2. Installs Arch Linux with `arch.sh` ("Format" mode) and checks the installed system (ESP, fstab, GRUB, user, LightDM, XFCE configuration).
+    3. Boots it (the LUKS password is typed automatically) and creates `/home/user/test.txt`.
+    4. Reinstalls it with `arch.sh` ("Reset OS" mode), boots it and checks that `/home/user/test.txt` is still there.
+    5. Leaves the virtual machine open for manual testing: user `user`, password `password`, LUKS password `password`.
+- Requirements: `qemu-system-x86_64` (with the GTK display), `qemu-img`, `edk2-ovmf`, `bsdtar`, `curl`, `python3`, a graphical session and access to `/dev/kvm`.
+- Usage:
+  ```sh
+  ./tests/qemu/run.sh
+  ```
