@@ -387,6 +387,7 @@ configure_grub() {
 
     $CHROOT mkinitcpio -P
     $CHROOT grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id="$CD_TYPE-linux" --recheck
+    $CHROOT grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable
     $CHROOT grub-mkconfig -o /boot/grub/grub.cfg
 }
 
