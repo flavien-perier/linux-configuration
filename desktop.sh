@@ -132,24 +132,6 @@ apply_tmux_settings() {
     fi
 }
 
-apply_sway_settings() {
-    local CONF_DIR=$1
-
-    if command_exists "sway"
-    then
-        mkdir -p "$CONF_DIR/config.d"
-
-        rm -f "$CONF_DIR/config"
-        curl -Lqs $GITHUB_PROJECT_BASE_URL/sway/config -o "$CONF_DIR/config"
-
-        rm -f "$CONF_DIR/config.d/keyboard"
-        curl -Lqs $GITHUB_PROJECT_BASE_URL/sway/config.d/keyboard -o "$CONF_DIR/config.d/keyboard"
-
-        rm -f "$CONF_DIR/config.d/theme"
-        curl -Lqs $GITHUB_PROJECT_BASE_URL/sway/config.d/theme -o "$CONF_DIR/config.d/theme"
-    fi
-}
-
 apply_rio_settings() {
     local CONF_DIR=$1
 
@@ -218,13 +200,11 @@ main() {
 
     local HOME_DIR=${1:-"$HOME"}
     local XFCE_CONF_DIR="$HOME_DIR/.config/xfce4/xfconf/xfce-perchannel-xml"
-    local SWAY_CONF_DIR="$HOME_DIR/.config/sway"
     local RIO_CONF_DIR="$HOME_DIR/.config/rio"
 
     download_themes "$HOME_DIR"
     apply_xfce_settings "$XFCE_CONF_DIR"
     apply_tmux_settings "$HOME_DIR"
-    apply_sway_settings "$SWAY_CONF_DIR"
     apply_rio_settings "$RIO_CONF_DIR"
     configure_home_dir "$HOME_DIR"
     download_bin_files "$HOME_DIR"

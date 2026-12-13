@@ -322,7 +322,6 @@ install_de() {
         rio \
         xfconf \
         xfdesktop \
-        sway \
         xfwm4 \
         mugshot \
         libnma \
