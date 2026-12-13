@@ -325,6 +325,8 @@ install_de() {
         xfwm4 \
         mugshot \
         libnma \
+        vulkan-intel \
+        vulkan-radeon \
         network-manager-applet
 
     $CHROOT systemctl enable lightdm
