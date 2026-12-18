@@ -319,10 +319,11 @@ install_de() {
         xfce4-terminal \
         xfce4-whiskermenu-plugin \
         xfce4-xkb-plugin \
-        rio \
         xfconf \
         xfdesktop \
         xfwm4 \
+        seatd \
+        rio \
         mugshot \
         libnma \
         vulkan-intel \
